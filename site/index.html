@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DX-Compass · 竞赛 DX 监测与台站控制台</title>
-<meta name="description" content="DX-Compass 是基于 Node-RED 的 DX Spot、竞赛监测与台站控制台：聚合 dxwatch、RBN、PSKReporter，接入 N1MM+，提供 OP 操作台、传播与空间天气、设备控制与只读竞赛大屏。">
+<title>DX-Compass · 跑在自己服务器上的 DX 监测台</title>
+<meta name="description" content="DX-Compass 在本地网络里跑：汇总 dxwatch、RBN、PSKReporter 的 spot，跟着 N1MM+ 记 QSO，看传播、控天线，再给旁观的人一块只读大屏。">
 <meta name="theme-color" content="#0e1114">
-<meta property="og:title" content="DX-Compass · 竞赛 DX 监测与台站控制台">
-<meta property="og:description" content="三路实时 Spot、N1MM+ QSO、传播与空间天气、设备控制与只读大屏，收进同一套自托管界面。">
+<meta property="og:title" content="DX-Compass · 跑在自己服务器上的 DX 监测台">
+<meta property="og:description" content="Spot、QSO、传播、设备，一套页面；再加一块只读大屏。装在自己的服务器上就能用。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./assets/img/op-console.jpg">
 <link rel="icon" href="./assets/brand/dx-compass-favicon.svg" type="image/svg+xml">
@@ -25,10 +25,10 @@
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="主导航">
-      <a href="#features">功能</a>
+      <a href="#features">界面</a>
       <a href="#wall">大屏</a>
-      <a href="#limits">边界</a>
-      <a href="#install">部署</a>
+      <a href="#limits">使用须知</a>
+      <a href="#install">安装</a>
       <a href="#about">关于</a>
       <div class="nav-links__mobile">
         <a class="btn btn--blue" href="https://github.com/BG7TVF/dx-compass" target="_blank" rel="noreferrer">在 GitHub 查看</a>
@@ -56,10 +56,10 @@
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot"></span>NODE-RED · DX SPOT · CONTEST CONSOLE</p>
-        <h1>让每一次 DX，<br><span class="grad">都有方向。</span></h1>
-        <p class="hero__lead">DX-Compass 把三路实时 Spot、N1MM+ 的 QSO、传播与空间天气，以及台站设备控制，收进同一套界面。</p>
-        <p class="hero__sub">面向竞赛现场的自托管监测与操作控制台。</p>
+        <p class="eyebrow"><span class="eyebrow__dot"></span>SELF-HOSTED · DX 监测 · 竞赛现场</p>
+        <h1>比赛的时候，<br><span class="grad">一屏看清现场。</span></h1>
+        <p class="hero__lead">DX-Compass 跑在你自己的服务器上。spot、QSO、传播、天线和功放都在同一套页面里，不用再开四五个网页来回切。</p>
+        <p class="hero__sub">比赛和日常 DX 都能用，装完就能跑。</p>
         <div class="hero__cta">
           <a class="btn btn--blue" href="https://github.com/BG7TVF/dx-compass" target="_blank" rel="noreferrer">
             <svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><path fill="currentColor" d="M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 389.9 8 244.8 8z"/></svg>
@@ -71,8 +71,8 @@
           </a>
         </div>
         <ul class="hero__meta">
-          <li>MIT License</li>
-          <li>Node.js &ge; 18</li>
+          <li>MIT 开源</li>
+          <li>跑在自己的机器上</li>
           <li>11 种界面语言</li>
         </ul>
       </div>
@@ -148,35 +148,35 @@
             </g>
 
             <text class="dial__ring-label" fill="#5d6d7a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="8.5" letter-spacing="3.4">
-              <textPath href="#dialRingText" startOffset="4%">CONTEST SITUATIONAL AWARENESS · DX-COMPASS · 5758 / 5859 ·</textPath>
+              <textPath href="#dialRingText" startOffset="4%">DX-COMPASS · SPOT · QSO · PROPAGATION · ANTENNA ·</textPath>
             </text>
           </svg>
 
-          <span class="dial__tag dial__tag--spot">SPOT <b>3 FEEDS</b></span>
+          <span class="dial__tag dial__tag--spot">SPOT <b>3 路来源</b></span>
           <span class="dial__tag dial__tag--qso">QSO <b>N1MM+</b></span>
-          <span class="dial__tag dial__tag--prop">PROP <b>MUF</b></span>
-          <span class="dial__tag dial__tag--dev">DEVICES <b>12</b></span>
+          <span class="dial__tag dial__tag--prop">PROP <b>传播</b></span>
+          <span class="dial__tag dial__tag--dev">DEVICES <b>天线 · 转子</b></span>
 
           <div class="dial__readout">
             <span>UTC</span>
             <strong id="utc-clock">--:--:--</strong>
           </div>
         </div>
-        <p class="hero__caption"><span>CONTEST SITUATIONAL AWARENESS</span><span>5758 / 5859</span></p>
+        <p class="hero__caption"><span>DX-COMPASS</span><span>自托管 · 现场投屏</span></p>
       </div>
     </div>
 
     <div class="wrap">
       <div class="stats">
-        <div class="stats__item"><strong>3</strong><span>实时 Spot 数据源</span></div>
+        <div class="stats__item"><strong>3</strong><span>路 Spot 来源</span></div>
+        <div class="stats__item"><strong>5</strong><span>个工作视图</span></div>
         <div class="stats__item"><strong>11</strong><span>种界面语言</span></div>
-        <div class="stats__item"><strong>12</strong><span>种设备类型</span></div>
-        <div class="stats__item"><strong>5859</strong><span>只读大屏端口</span></div>
+        <div class="stats__item"><strong>1</strong><span>条命令装好</span></div>
       </div>
       <div class="feeds-line">
-        <span class="feeds-line__label">DATA FROM</span>
+        <span class="feeds-line__label">数据来源</span>
         <span>dxwatch</span><span>Reverse Beacon Network</span><span>PSKReporter</span><span>N1MM+</span><span>NOAA SWPC</span>
-        <span class="feeds-line__note">公开接口 · 无需集群账号</span>
+        <span class="feeds-line__note">都是公开数据源，不需要额外账号</span>
       </div>
     </div>
   </section>
@@ -184,21 +184,21 @@
   <!-- FEATURES -->
   <section class="section section--features" id="features">
     <div class="wrap section-head">
-      <p class="eyebrow">FEATURES</p>
-      <h2>从听见，到看见。</h2>
-      <p class="section-head__lead">五个视图加一块只读大屏，覆盖 Spot、QSO、传播、操作席与设备。不是把数据堆在一起，而是让每一层信息都能被现场立刻使用。</p>
+      <p class="eyebrow">界面</p>
+      <h2>你能用的几块界面。</h2>
+      <p class="section-head__lead">五个视图加一块大屏：看 spot、看 QSO、看传播、坐在席位上操作、管设备。下面写的是每块界面上实际能看到的东西。</p>
     </div>
 
     <article class="feature wrap reveal">
       <div class="feature__text">
-        <p class="feature__index"><span>01</span> SPOT AGGREGATION</p>
-        <h3>三路 Spot，<br>落到同一张地图</h3>
-        <p class="feature__lead">dxwatch 每 30 秒、RBN 每 10 秒、PSKReporter MQTT 实时流并行采集。按监测呼号过滤、跨源去重，归一化模式与频段后写入 SQLite，再经 WebSocket 推到浏览器。</p>
+        <p class="feature__index"><span>01</span> SPOT</p>
+        <h3>三个来源的 spot，<br>落在同一张地图上</h3>
+        <p class="feature__lead">dxwatch、RBN 和 PSKReporter 的 spot 汇到一处，按你关心的呼号筛掉杂音，几个来源重复的会自动合掉。</p>
         <ul class="tick-list">
-          <li>1×1 / 2×2 / 3×3 多分屏，默认 9 个呼号，最多可配到 27 个</li>
-          <li>CW 与 DIGI 频段热力图；标记按频段着色并随时间淡出</li>
-          <li>晨昏线、夜半球阴影、大圆航线；OSM 与高德底图</li>
-          <li>新增呼号立即回填最多 200 条历史 Spot</li>
+          <li>一格、四格、九格分屏，同时盯几个呼号</li>
+          <li>标记按频段着色，时间久了自己淡掉</li>
+          <li>CW 和 DIGI 各有频段热力图</li>
+          <li>地图带晨昏线和夜面阴影，底图可选 OSM 或高德</li>
         </ul>
       </div>
       <figure class="feature__media">
@@ -212,53 +212,53 @@
     <article class="feature feature--flip wrap reveal">
       <div class="feature__text">
         <p class="feature__index"><span>02</span> N1MM+ · QSO</p>
-        <h3>把竞赛日志，<br>变成实时态势</h3>
-        <p class="feature__lead">接入 N1MM+ 的 UDP 广播或 HTTP relay，QSO 地图、总分、速率、席位与操作员状态同步出现。QSO 坐标优先查询 QRZ.com，失败时回退到网格与已积累的点库。</p>
+        <h3>N1MM 打完，<br>这边就跟上</h3>
+        <p class="feature__lead">接上本机的 N1MM+，QSO 直接落到地图上，分数、速率、谁在哪个台子上，都是实时的。</p>
         <ul class="tick-list">
-          <li>RUN / S&amp;P、频率、RST、交换信息、波段、模式与操作员一屏可见</li>
-          <li>SO2R、MS、MM 下多台电台并列显示</li>
-          <li>最近 60 分钟 QSO 速率、QSO/分钟、按操作员与按波段统计</li>
-          <li>QSO 持久化到 SQLite，刷新或重启后自动恢复</li>
+          <li>RUN / S&amp;P、频率、交换、波段、操作员都在一屏</li>
+          <li>双发、多发、移动台可以并列看</li>
+          <li>最近一小时的速率，按波段和按操作员分别统计</li>
+          <li>关掉页面、重启服务，之前的 QSO 还在</li>
         </ul>
       </div>
       <figure class="feature__media">
         <div class="shot">
           <img src="./assets/img/qso-view.png" alt="DX-Compass QSO 视图实际界面" loading="lazy" width="1600" height="1000">
         </div>
-        <figcaption><span>实际界面截图 · QSO 视图</span><span>UDP 12060–12062 / HTTP relay</span></figcaption>
+        <figcaption><span>实际界面截图 · QSO 视图</span><span>本机需运行 N1MM+</span></figcaption>
       </figure>
     </article>
 
     <article class="feature wrap reveal">
       <div class="feature__text">
         <p class="feature__index"><span>03</span> OP VIEW</p>
-        <h3>一屏，<br>就是整个操作席</h3>
-        <p class="feature__lead">席位铭牌、决策建议、波段占用、对手情报、世界地图、视频监看、旋转器与天线切换、功放状态、QSO 统计、呼号校验与乘数矩阵，全部集中在操作员面前。</p>
+        <h3>操作员座前的<br>那一屏</h3>
+        <p class="feature__lead">席位牌、下一步建议、波段占用、对手情况、地图、画面、转子和功放都在自己座位上，不用来回切窗口。</p>
         <ul class="tick-list">
-          <li>点击地图即可给当前天线对应的旋转器下达方位</li>
-          <li>频率认领冲突检测，释放只能由认领席位执行</li>
-          <li>摄像头按天线绑定关系自动换源</li>
-          <li>可通性样本不足时明确返回 unknown，不强行给结论</li>
+          <li>点地图就能把天线转过去</li>
+          <li>频率被别的席位占了会提示</li>
+          <li>换天线时摄像头跟着切</li>
+          <li>数据不够时只说不知道，不硬给结论</li>
         </ul>
       </div>
       <figure class="feature__media">
         <div class="shot">
           <img src="./assets/img/op-console.jpg" alt="DX-Compass OP View 操作台实际界面" loading="lazy" width="1920" height="1080">
         </div>
-        <figcaption><span>实际界面截图 · OP View</span><span>席位 · 决策 · 地图 · 设备</span></figcaption>
+        <figcaption><span>实际界面截图 · OP View</span><span>席位 · 地图 · 设备</span></figcaption>
       </figure>
     </article>
 
     <article class="feature feature--flip wrap reveal">
       <div class="feature__text">
-        <p class="feature__index"><span>04</span> PROPAGATION</p>
-        <h3>传播不是背景，<br>是决策依据</h3>
-        <p class="feature__lead">MUF 预测、NOAA 空间天气、极光概率、全球天气与实时晨昏线叠加在同一张地图；12 张空间天气卡片各带历史迷你曲线，10 个 HF 波段的昼夜条件与 DE → DX 可用性矩阵同步呈现。</p>
+        <p class="feature__index"><span>04</span> 传播</p>
+        <h3>传播情况<br>摊开在地图上看</h3>
+        <p class="feature__lead">MUF、空间天气、极光概率、云图叠在同一张地图上，也能直接查两个地方某个波段现在通不通。</p>
         <ul class="tick-list">
-          <li>Mercator / 方位投影 / Robinson 三种投影</li>
-          <li>NOAA R/S/G、SFI、SSN、Kp、Bz、Bt、Dst、DRAP 等指标</li>
-          <li>全球 MUF / foF2 读数与最佳发射仰角</li>
-          <li>点对点矩阵为近似模型，面板明确标注 approximate forecast</li>
+          <li>三种投影，看极地和看全球各选各的</li>
+          <li>SFI、SSN、Kp、Bz 这些常用指数带最近走势</li>
+          <li>10 个 HF 波段在白天和夜间的条件</li>
+          <li>点对点结果只是估算，界面上写明白了</li>
         </ul>
       </div>
       <figure class="feature__media">
@@ -271,21 +271,21 @@
 
     <article class="feature wrap reveal">
       <div class="feature__text">
-        <p class="feature__index"><span>05</span> DEVICES</p>
-        <h3>从画布到天线，<br>一条链路</h3>
-        <p class="feature__lead">12 种设备类型、RF 与控制连线，旋转器、功放、切换器、矩阵、塔与摄像头统一接入。手动或自动接入由现场决定；取不到地址就标记 unconfigured，不假装成功。</p>
+        <p class="feature__index"><span>05</span> 设备</p>
+        <h3>天线、转子、功放，<br>一处管好</h3>
+        <p class="feature__lead">转子、功放、天线切换、塔和摄像头都能接进来，在画布上把线连好，操作台里就能直接控制。</p>
         <ul class="tick-list">
-          <li>rotctld（Hamlib）与 Yaesu GS-232；主流旋转器品牌与通用型号</li>
-          <li>Elecraft、SPE、ACOM、RF-Kit、OM Power、国赫等功放</li>
-          <li>TX 源互锁：发射中切换天线返回 423 tx-active</li>
-          <li>设备指令 30 秒租约，并发指令返回 409 device-locked</li>
+          <li>转子支持 rotctld 和 GS-232，常见型号都覆盖</li>
+          <li>Elecraft、SPE、ACOM 等功放可以接</li>
+          <li>正在发射时不让切天线</li>
+          <li>没接上的设备直接标未配置，不会假装成功</li>
         </ul>
       </div>
       <figure class="feature__media">
         <div class="shot">
           <img src="./assets/img/devices-canvas.png" alt="DX-Compass Devices 设备画布实际界面" loading="lazy" width="1024" height="640">
         </div>
-        <figcaption><span>实际界面截图 · Devices 画布</span><span>RF / control links</span></figcaption>
+        <figcaption><span>实际界面截图 · 设备画布</span><span>连线后即可控制</span></figcaption>
       </figure>
     </article>
 
@@ -293,21 +293,21 @@
     <article class="wall-band" id="wall">
       <div class="wrap wall-band__grid reveal">
         <div class="wall-band__text">
-          <p class="feature__index"><span>06</span> WALL DISPLAY</p>
-          <h3>给不在打字的人，<br>一块看得懂的屏</h3>
-          <p class="feature__lead">独立进程运行在 5859，只订阅数据，不提供任何操作。五栏 U 型版面把人员、台站设备、覆盖与传播、成绩与对手、通联实况一次铺开，1080p 现场投屏自适应。</p>
+          <p class="feature__index"><span>06</span> 大屏</p>
+          <h3>给旁观的人，<br>一块只读屏</h3>
+          <p class="feature__lead">大屏单独跑一个服务，只读数据、不做操作。人员、设备、覆盖、成绩、通联实况一次摆开，接上投影就能用。</p>
           <ul class="tick-list">
-            <li>只接受 GET / HEAD，其它方法一律 405</li>
-            <li>只代理 7 个只读接口与 /api/history/ 前缀</li>
-            <li>静态文件精确白名单，不做目录遍历</li>
-            <li>宽度 ≤1200px 自动改为单栏纵向堆叠</li>
+            <li>只能看，改不了任何东西</li>
+            <li>不写数据库，也不下发设备指令</li>
+            <li>版面自适应，笔记本上打开也不乱</li>
+            <li>和主界面互相独立，关掉不影响比赛</li>
           </ul>
         </div>
         <figure class="wall-band__media">
           <div class="shot shot--wall">
-            <img src="./assets/img/wall.jpg" alt="DX-Compass 5859 只读竞赛大屏五栏版面" loading="lazy" width="1900" height="1080">
+            <img src="./assets/img/wall.jpg" alt="DX-Compass 只读大屏版面" loading="lazy" width="1900" height="1080">
           </div>
-          <figcaption><span>实际界面截图 · 5859 只读大屏</span><span>READ-ONLY</span></figcaption>
+          <figcaption><span>实际界面截图 · 只读大屏</span><span>只读</span></figcaption>
         </figure>
       </div>
     </article>
@@ -315,44 +315,45 @@
     <!-- PLATFORM -->
     <article class="feature feature--platform wrap reveal">
       <div class="feature__text">
-        <p class="feature__index"><span>07</span> PLATFORM</p>
+        <p class="feature__index"><span>07</span> 语言与设置</p>
         <h3>十一种语言，<br>一套设置</h3>
-        <p class="feature__lead">134 项设置由单一 schema 定义，分 7 个域、8 个页签；服务端逐键校验，非法值回退默认并返回 warnings / rejected。界面支持 11 种语言，词典由 npm test 校验。</p>
+        <p class="feature__lead">界面有 11 种语言，设置按分类放进几个页签，能搜索、能导出备份，也能按分类恢复默认。</p>
         <ul class="tick-list">
-          <li>zh / en / de / fr / es / pt / ru / it / ar / ko / ja</li>
-          <li>设置支持搜索、导出 / 导入、按域重置与本机配置档</li>
-          <li>Settings 与 Devices 的写入需要管理员登录</li>
-          <li>密码以 scrypt 加盐哈希保存，登录态为 HttpOnly + SameSite=Strict</li>
+          <li>中、英、德、法、西、葡、俄、意、阿、韩、日</li>
+          <li>设置能搜索、导出，也能恢复默认</li>
+          <li>改设置、改设备要先登录管理员</li>
+          <li>密码加密存放</li>
         </ul>
       </div>
       <figure class="feature__media">
-        <div class="schema-card" aria-label="设置 schema 与语言界面示意">
+        <div class="schema-card" aria-label="设置与语言界面示意">
           <div class="schema-card__bar">
             <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="schema-card__title">settings · schema v5</span>
-            <span class="schema-card__pill">134 keys</span>
+            <span class="schema-card__title">设置 · Settings</span>
+            <span class="schema-card__pill">11 种语言</span>
           </div>
           <div class="schema-card__body">
             <div class="schema-block">
-              <span class="schema-block__label">界面语言 / LANGUAGE</span>
+              <span class="schema-block__label">界面语言</span>
               <div class="lang-chips">
                 <span class="is-on">中文</span><span>EN</span><span>DE</span><span>FR</span><span>ES</span><span>PT</span><span>RU</span><span>IT</span><span>AR</span><span>KO</span><span>JA</span>
               </div>
             </div>
             <div class="schema-block">
-              <span class="schema-block__label">设置页签 / TABS</span>
+              <span class="schema-block__label">设置页签</span>
               <div class="schema-tabs">
                 <span class="is-on">外观</span><span>地图</span><span>数据源</span><span>告警</span><span>比赛</span><span>大屏</span><span>传播</span><span>系统与备份</span>
               </div>
             </div>
             <div class="schema-block">
-              <div class="schema-meter-head"><span>schema 覆盖</span><span>134 / 134</span></div>
-              <div class="schema-meter"><i></i></div>
-              <div class="schema-domain"><span>ui</span><span>map</span><span>qso</span><span>wall</span><span>contest</span><span>data</span><span>prop</span></div>
+              <span class="schema-block__label">常用操作</span>
+              <div class="lang-chips">
+                <span>搜索设置项</span><span>导出备份</span><span>导入</span><span>恢复默认</span>
+              </div>
             </div>
           </div>
         </div>
-        <figcaption><span>界面示意 · 设置 schema 与语言</span><span>134 keys · 7 domains</span></figcaption>
+        <figcaption><span>界面示意 · 设置页</span><span>11 种语言</span></figcaption>
       </figure>
     </article>
   </section>
@@ -361,41 +362,41 @@
   <section class="section section--limits" id="limits">
     <div class="wrap">
       <div class="section-head section-head--tight">
-        <p class="eyebrow">BOUNDARIES</p>
-        <h2>边界清楚，<br>才敢放到现场。</h2>
-        <p class="section-head__lead">能力写进界面，限制也写在明面上。下面是部署与使用前最需要知道的部分。</p>
+        <p class="eyebrow">先说清楚</p>
+        <h2>它不做什么，<br>用之前该知道</h2>
+        <p class="section-head__lead">能力写在界面上，限制也摆在明面上。</p>
       </div>
       <div class="limit-grid">
         <article class="limit-card reveal">
           <span class="limit-card__icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
           </span>
-          <h3>自托管，不替你挡公网</h3>
-          <p>程序不做网络拦截，也不判断公网环境。建议只在自有网络内使用，不要把 5758 / 5859 直接映射到公网。</p>
+          <h3>装在自己机器上</h3>
+          <p>程序不会替你挡公网。建议只在本地网络里用，别把界面和大屏的端口直接映射到公网。</p>
         </article>
         <article class="limit-card reveal">
           <span class="limit-card__icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
           </span>
-          <h3>只读就是只读</h3>
-          <p>大屏只接受 GET / HEAD，只代理 7 个读接口；不写数据库、不改流程、不下发旋转器或切换器指令。</p>
+          <h3>大屏真的只读</h3>
+          <p>大屏只能看：改不了设置，也发不出转子或天线指令。</p>
         </article>
         <article class="limit-card reveal">
           <span class="limit-card__icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
           </span>
-          <h3>未验证不伪装</h3>
-          <p>未验证型号标 verified:false；只写设备下发成功后状态仍是“未验证”；没有 transport 时返回 accepted + dispatched:false。</p>
+          <h3>没核实的型号会标出来</h3>
+          <p>资料没确认过的设备在列表里标为未验证；指令发出去但没得到确认，界面也照实显示。</p>
         </article>
         <article class="limit-card reveal">
           <span class="limit-card__icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-7 5 5"/><path d="M3 21h18"/></svg>
           </span>
-          <h3>预测是近似，不是 VOACAP</h3>
-          <p>点对点矩阵与可用性为启发式近似模型；样本不足时返回 unknown，不在缺数据时强行给结论。</p>
+          <h3>预测只是参考</h3>
+          <p>两地能不能通是估算出来的，不是 VOACAP 那种专业预测；样本不够时就写 unknown。</p>
         </article>
       </div>
-      <p class="limits-note">以上为使用边界摘要，完整说明以 <a href="https://github.com/BG7TVF/dx-compass#readme" target="_blank" rel="noreferrer">README</a> 与仓库 <a href="https://github.com/BG7TVF/dx-compass/tree/main/docs" target="_blank" rel="noreferrer">docs</a> 为准。</p>
+      <p class="limits-note">完整说明在 <a href="https://github.com/BG7TVF/dx-compass#readme" target="_blank" rel="noreferrer">README</a> 和仓库 <a href="https://github.com/BG7TVF/dx-compass/tree/main/docs" target="_blank" rel="noreferrer">docs</a> 里。</p>
     </div>
   </section>
 
@@ -403,9 +404,9 @@
   <section class="section section--install" id="install">
     <div class="wrap install">
       <div class="install__head">
-        <p class="eyebrow">GET STARTED</p>
-        <h2>一条命令，<br>在自己的服务器上跑起来</h2>
-        <p class="section-head__lead">在 Ubuntu 22.04 / 24.04 终端粘贴即可：下载代码、安装依赖、注册并启动 5758 主服务与 5859 大屏服务。脚本可重复执行。</p>
+        <p class="eyebrow">开始使用</p>
+        <h2>一条命令，<br>装在自己的服务器上</h2>
+        <p class="section-head__lead">Ubuntu 22.04 / 24.04，粘一行命令就开始：下载代码、装依赖、把界面和大屏注册成开机自启的服务。重复跑一次也没关系。</p>
       </div>
 
       <div class="terminal">
@@ -418,29 +419,29 @@
           </button>
         </div>
         <pre class="terminal__code"><span class="terminal__prompt">$</span> curl -fsSL https://raw.githubusercontent.com/BG7TVF/dx-compass/main/bootstrap.sh | sudo bash</pre>
-        <p class="terminal__note">GitHub 访问困难？使用 Gitee 镜像：<a href="https://gitee.com/fatman985KG/dx-compass/raw/main/bootstrap-gitee.sh" target="_blank" rel="noreferrer">bootstrap-gitee.sh</a>（功能完全相同，代码自动同步）。</p>
+        <p class="terminal__note">GitHub 慢的话用 Gitee 镜像：<a href="https://gitee.com/fatman985KG/dx-compass/raw/main/bootstrap-gitee.sh" target="_blank" rel="noreferrer">bootstrap-gitee.sh</a>，内容一样，自动同步。</p>
       </div>
 
       <div class="steps">
         <div class="step reveal">
           <span class="step__no">01</span>
           <h3>准备环境</h3>
-          <p>Ubuntu 22.04 / 24.04，建议 512MB 以上内存与 SSD；没有 Node.js 时脚本会安装 20 LTS。</p>
+          <p>一台跑 Ubuntu 的机器，内存 512MB 以上，放 SSD 更省心。没装 Node.js 的话脚本会一起装上。</p>
         </div>
         <div class="step reveal">
           <span class="step__no">02</span>
           <h3>安装服务</h3>
-          <p>代码安装到 /opt/dx-compass，注册 dx-compass（5758）与 dx-compass-wall（5859）两个 systemd 服务。</p>
+          <p>代码放在 <code>/opt/dx-compass</code>，界面和大屏各自注册成服务，机器重启后自己起来。</p>
         </div>
         <div class="step reveal">
           <span class="step__no">03</span>
           <h3>首次配置</h3>
-          <p>打开 <code>http://&lt;服务器IP&gt;:5758/</code>，在 Settings → 地图填入监测呼号；写入配置前先运行 <code>npm run auth:set</code>。</p>
+          <p>打开 <code>http://&lt;服务器IP&gt;:5758/</code>，在设置里填要监测的呼号。第一次改设置前先跑 <code>npm run auth:set</code> 设管理员密码。</p>
         </div>
       </div>
 
       <div class="requirement-chips">
-        <span>512MB+ RAM</span><span>SSD</span><span>TCP 5758</span><span>TCP 5859</span><span>可选 ffmpeg</span><span>N1MM UDP 12060–12062</span>
+        <span>Ubuntu 22.04 / 24.04</span><span>512MB 内存起</span><span>SSD</span><span>需要外网取数据</span><span>看视频画面要装 ffmpeg</span>
       </div>
 
       <div class="install__actions">
@@ -455,14 +456,14 @@
   <section class="section section--about" id="about">
     <div class="wrap about">
       <div class="about__text">
-        <p class="eyebrow">ABOUT</p>
-        <h2>为竞赛现场做的<br>自托管工具</h2>
-        <p>DX-Compass 以 Node-RED 为运行时，前端是原生 HTML / CSS / ES Module 与本地内置的 Leaflet，不依赖 CDN。后端业务集中在 <code>lib/</code>，设置、存储、传播、设备与摄像头各自有明确模块边界。</p>
-        <p>项目以 MIT 许可开源。GitHub 是主仓库，Gitee 是自动镜像；所有开发与更新只提交到 GitHub。</p>
+        <p class="eyebrow">关于</p>
+        <h2>自己台子上<br>用的东西</h2>
+        <p>起因很实在：比赛时数据散在好几个网页里，来回切窗口太烦。DX-Compass 就是把它们放到一处，跑在自己的机器上，数据不外传。</p>
+        <p>以 MIT 协议开源。GitHub 是主仓库，Gitee 是自动镜像，更新只提交到 GitHub。</p>
       </div>
       <blockquote class="about__quote">
-        <p>“不是另一块数据面板，而是操作员在比赛里真正会看的那一屏。”</p>
-        <footer>DX-COMPASS · CONTEST SITUATIONAL AWARENESS</footer>
+        <p>“比赛的时候，谁都不想再多开一个网页。”</p>
+        <footer>DX-COMPASS</footer>
       </blockquote>
     </div>
   </section>
@@ -476,15 +477,15 @@
         <img class="brand__mark" src="./assets/brand/dx-compass-mark.svg" alt="" width="44" height="44">
         <span class="brand__word">DX-COMPASS</span>
       </a>
-      <p>基于 Node-RED 的 DX Spot、竞赛监测与台站控制台。为自托管与现场投屏而做。</p>
+      <p>跑在自己服务器上的 DX 监测与竞赛界面。数据留在本地，大屏可以直接投。</p>
       <p class="site-foot__license">MIT License</p>
     </div>
     <div class="site-foot__col">
       <h4>产品</h4>
-      <a href="#features">功能总览</a>
+      <a href="#features">界面一览</a>
       <a href="#wall">只读大屏</a>
-      <a href="#limits">使用边界</a>
-      <a href="#install">部署方式</a>
+      <a href="#limits">使用须知</a>
+      <a href="#install">安装方式</a>
     </div>
     <div class="site-foot__col">
       <h4>资源</h4>
