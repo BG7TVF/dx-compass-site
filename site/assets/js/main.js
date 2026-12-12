@@ -4,6 +4,7 @@
   var header = document.querySelector('.site-head');
   var navToggle = document.getElementById('nav-toggle');
   var navLinks = document.getElementById('nav-links');
+  var i18n = window.DXC_I18N || { t: function (s) { return s; } };
 
   /* Sticky header state */
   function onScroll() {
@@ -18,7 +19,7 @@
     if (!header || !navToggle) return;
     header.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    navToggle.setAttribute('aria-label', i18n.t(open ? '关闭导航菜单' : '打开导航菜单'));
   }
 
   if (navToggle) {
@@ -63,8 +64,17 @@
   /* Copy install command */
   var copyBtn = document.querySelector('.copy-btn');
   if (copyBtn) {
-    var originalHTML = copyBtn.innerHTML;
+    var copyLabel = copyBtn.querySelector('span');
+    var copyIcon = copyBtn.querySelector('svg');
+    var originalIcon = copyIcon ? copyIcon.innerHTML : '';
     var resetTimer = null;
+
+    function setCopyLabel(text) {
+      if (!copyLabel) return;
+      var node = copyLabel.firstChild;
+      if (node && node.nodeType === 3) node.nodeValue = i18n.t(text);
+      else copyLabel.appendChild(document.createTextNode(i18n.t(text)));
+    }
 
     function fallbackCopy(text) {
       var area = document.createElement('textarea');
@@ -85,11 +95,13 @@
       var done = function (ok) {
         if (!ok) return;
         copyBtn.classList.add('is-copied');
-        copyBtn.innerHTML = '<svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>已复制</span>';
+        if (copyIcon) copyIcon.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7"/>';
+        setCopyLabel('已复制');
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(function () {
           copyBtn.classList.remove('is-copied');
-          copyBtn.innerHTML = originalHTML;
+          if (copyIcon) copyIcon.innerHTML = originalIcon;
+          setCopyLabel('复制');
         }, 1800);
       };
 
