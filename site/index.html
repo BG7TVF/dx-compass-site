@@ -7,7 +7,7 @@
 <meta name="description" content="DX-Compass 在本地网络里跑：汇总 dxwatch、RBN、PSKReporter 的 spot，跟着 N1MM+ 记 QSO，看传播、控天线，再给旁观的人一块只读大屏。">
 <meta name="theme-color" content="#0d1013">
 <meta property="og:title" content="DX-Compass · 跑在自己服务器上的 DX 监测台">
-<meta property="og:description" content="Spot、QSO、传播、设备，一套页面；再加一块只读大屏。装在自己的服务器上就能用。">
+<meta property="og:description" content="一套页面看 spot 和 QSO，传播图与设备状态也在里面，再给旁观的人一块只读大屏。装在自己的服务器上就能用。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dx-compass.bg7tvf.com/assets/img/op-console.jpg">
 <meta property="og:image:width" content="1920">
@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://dx-compass.bg7tvf.com/">
 <link rel="icon" href="./assets/brand/dx-compass-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/css/styles.css?v=2f5e5fb824">
-<script src="./assets/js/i18n.js?v=116db58142"></script>
+<script src="./assets/js/i18n.js?v=22858537a6"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -75,7 +75,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>比赛的时候，<br>一屏看清现场。</h1>
-      <p class="lead">DX-Compass 跑在你自己的服务器上。spot、QSO、传播、天线和功放都在同一套页面里，不用再开四五个网页来回切。</p>
+      <p class="lead">DX-Compass 跑在你自己的服务器上。spot 和 QSO 落在同一套页面里，传播图、天线和功放的控制也在一起，不用再开四五个网页来回切。</p>
       <div class="cta">
         <a class="btn btn--solid" href="#install">
           看怎么装
@@ -105,7 +105,7 @@
   <section class="section" id="features">
     <div class="wrap">
       <h2>你能用的几块界面。</h2>
-      <p class="lead">八个视图加一块大屏：看 spot、记 QSO、看传播、坐在席位上操作、管设备、同步日志。下面写的是每块界面上实际能看到的东西。</p>
+      <p class="lead">八个视图加一块大屏：从看 spot、记 QSO 到传播和席位操作，设备接入和日志同步也在这几块里。下面写的是每块界面上实际能看到的东西。</p>
     </div>
 
     <article class="block wrap">
@@ -114,8 +114,8 @@
         <p>dxwatch、RBN 和 PSKReporter 的 spot 汇到一处，按你关心的呼号筛掉杂音，几个来源重复的会自动合掉。</p>
         <ul class="ticks">
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>一格、四格、九格分屏，同时盯几个呼号</li>
-          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>标记按频段着色，时间久了自己淡掉</li>
-          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>CW 和 DIGI 各有频段热力图</li>
+          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>标记按波段着色，时间久了自己淡掉</li>
+          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>CW 和 DIGI 各有波段热力图</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>地图带晨昏线和夜面阴影，底图可选 OSM 或高德</li>
         </ul>
       </div>
@@ -131,7 +131,7 @@
         <p>接上本机的 N1MM+，QSO 直接落到地图上，分数、速率、谁在哪个台子上，都是实时的。</p>
         <ul class="ticks">
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>RUN / S&P、频率、交换、波段、操作员都在一屏</li>
-          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>双发、多发、移动台可以并列看</li>
+          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>双发、多操作员和移动台可以并列看</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>最近一小时的速率，按波段和按操作员分别统计</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>关掉页面、重启服务，之前的 QSO 还在</li>
         </ul>
@@ -144,7 +144,7 @@
     <article class="block wrap">
       <div>
         <h3>操作员座前的那一屏</h3>
-        <p>席位牌、下一步建议、波段占用、对手情况、地图、画面、转子和功放都在自己座位上，不用来回切窗口。</p>
+        <p>席位牌、波段占用和对手情况，下一步建议和地图、摄像头画面，还有旋转器与功放的控制，都摆在操作员自己座位上，不用来回切窗口。</p>
         <ul class="ticks">
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>点地图就能把天线转过去</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>频率被别的席位占了会提示</li>
@@ -160,7 +160,7 @@
     <article class="block wrap">
       <div>
         <h3>传播情况摊开在地图上看</h3>
-        <p>MUF、空间天气、极光概率、云图叠在同一张地图上，也能直接查两个地方某个波段现在通不通。</p>
+        <p>MUF 之外，空间天气、极光概率和云图都叠在同一张地图上，也能直接查两个地方某个波段现在通不通。</p>
         <ul class="ticks">
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>三种投影，看极地和看全球各选各的</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>SFI、SSN、Kp、Bz 这些常用指数带最近走势</li>
@@ -175,10 +175,10 @@
 
     <article class="block wrap">
       <div>
-        <h3>天线、转子、功放，一处管好</h3>
-        <p>转子、功放、天线切换、塔和摄像头都能接进来，在画布上把线连好，操作台里就能直接控制。</p>
+        <h3>天线、旋转器、功放，一处管好</h3>
+        <p>旋转器和功放接进来，天线切换器、塔和摄像头也接进来，在画布上把线连好，操作台里就能直接控制。</p>
         <ul class="ticks">
-          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>转子支持 rotctld 和 GS-232，也留了自己定义接入方式的口子</li>
+          <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>旋转器支持 rotctld 和 GS-232，也留了自己定义接入方式的口子</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>Elecraft、SPE、ACOM 等功放可以接</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>正在发射时不让切天线</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>没接上的设备直接标未配置，不会假装成功</li>
@@ -192,7 +192,7 @@
     <article class="block wrap" id="wall">
       <div>
         <h3>给旁观的人，一块只读屏</h3>
-        <p>大屏单独跑一个服务，只读数据、不做操作。人员、设备、覆盖、成绩、通联实况一次摆开，接上投影就能用。</p>
+        <p>大屏单独跑一个服务，只读数据、不做操作。人员和设备、覆盖和成绩，再加上通联实况，一次摆开，接上投影就能用。</p>
         <ul class="ticks">
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>只能看，改不了任何东西</li>
           <li><svg class="i i--tick" aria-hidden="true"><use href="#i-check"/></svg>不写数据库，也不下发设备指令</li>
@@ -233,15 +233,15 @@
         </div>
         <div>
           <h3>大屏真的只读</h3>
-          <p>大屏只能看：改不了设置，也发不出转子或天线指令。</p>
+          <p>大屏只能看，改不了设置，也发不出旋转器或天线指令。</p>
         </div>
         <div>
           <h3>没核实的型号会标出来</h3>
-          <p>资料没确认过的设备在列表里标为未验证；指令发出去但没得到确认，界面也照实显示。</p>
+          <p>资料没确认过的设备在列表里标为未验证。指令发出去但没得到确认，界面也照实显示。</p>
         </div>
         <div>
           <h3>预测只是参考</h3>
-          <p>两地能不能通是估算出来的，不是 VOACAP 那种专业预测；样本不够时就写 unknown。</p>
+          <p>两地能不能通是估算出来的，不是 VOACAP 那种专业预测。样本不够时就写 unknown。</p>
         </div>
       </div>
       <p class="note" data-i18n-html="limits.note">完整说明在 <a href="https://github.com/BG7TVF/dx-compass/blob/main/README.md" target="_blank" rel="noreferrer">README</a> 和仓库 <a href="https://github.com/BG7TVF/dx-compass/tree/main/docs" target="_blank" rel="noreferrer">docs</a> 里。</p>
@@ -291,7 +291,7 @@
   <section class="section" id="about">
     <div class="wrap">
       <h2>自己台子上用的东西</h2>
-      <p>起因很实在：比赛时数据散在好几个网页里，来回切窗口太烦。DX-Compass 就是把它们放到一处，跑在自己的机器上，数据不外传。</p>
+      <p>起因是比赛时数据散在好几个网页里，来回切窗口太烦。DX-Compass 就是把它们放到一处，跑在自己的机器上，数据不外传。</p>
       <p>以 MIT 协议开源。GitHub 是主仓库，Gitee 是自动镜像，更新只提交到 GitHub。</p>
       <blockquote>比赛的时候，谁都不想再多开一个网页。</blockquote>
       <h3>数据来源</h3>
