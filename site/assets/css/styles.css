@@ -64,7 +64,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
+  scroll-padding-top: calc(var(--nav-h) + var(--s1));
   background: var(--bg);
   /* 只用 clip：html 或 body 上的 overflow-x:hidden 会让吸顶导航的 sticky 失效 */
   overflow-x: clip;
@@ -340,6 +340,8 @@ figure img {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--s1);
+  /* 懒加载未完成时不留纯黑空框 */
+  background: var(--surface);
 }
 figcaption {
   margin-top: var(--s1);
