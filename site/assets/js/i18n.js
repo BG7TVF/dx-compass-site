@@ -46,7 +46,7 @@
       '回到顶部': 'Back to top',
 
       /* hero */
-      '比赛的时候，': 'During a contest,',
+      '比赛的时候，': 'During a contest, ',
       '一屏看清现场。': 'one screen shows the whole station.',
       'DX-Compass 跑在你自己的服务器上。spot、QSO、传播、天线和功放都在同一套页面里，不用再开四五个网页来回切。':
         'DX-Compass runs on a server you own. Spots, QSOs, propagation, antennas and amplifiers sit in one set of pages, so you stop juggling four or five browser tabs.',

@@ -66,6 +66,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
   background: var(--bg);
+  /* 只用 clip：html 或 body 上的 overflow-x:hidden 会让吸顶导航的 sticky 失效 */
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
@@ -79,7 +80,6 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 ::selection { background: var(--accent); color: var(--bg); }
@@ -198,7 +198,8 @@ h3 { font-size: var(--fs-l); }
   display: flex;
   align-items: center;
   gap: var(--s4);
-  min-height: var(--nav-h);
+  /* 页头另有 1px 下边框，内容高度 79px 使总高正好等于 --nav-h */
+  min-height: calc(var(--nav-h) - 1px);
 }
 
 .brand {
@@ -551,14 +552,6 @@ figcaption {
 }
 .foot-end a:hover { color: var(--accent); }
 
-/* ---------- 入场动画 ---------- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(var(--s2));
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-}
-.js .reveal.is-visible { opacity: 1; transform: none; }
-
 /* ---------- 响应式 ---------- */
 @media (max-width: 960px) {
   .wrap { width: calc(100% - var(--s4)); }
@@ -603,7 +596,6 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- 语言切换前的防闪烁 ---------- */
