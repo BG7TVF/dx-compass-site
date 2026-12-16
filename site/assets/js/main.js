@@ -39,23 +39,8 @@
   });
 
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 980) setMenu(false);
+    if (window.innerWidth > 960) setMenu(false);
   });
-
-  /* UTC clock in the hero dial */
-  var clock = document.getElementById('utc-clock');
-  function tick() {
-    if (!clock) return;
-    var now = new Date();
-    var hh = String(now.getUTCHours()).padStart(2, '0');
-    var mm = String(now.getUTCMinutes()).padStart(2, '0');
-    var ss = String(now.getUTCSeconds()).padStart(2, '0');
-    clock.textContent = hh + ':' + mm + ':' + ss;
-  }
-  if (clock) {
-    tick();
-    window.setInterval(tick, 1000);
-  }
 
   /* Footer year */
   var year = document.getElementById('year');
@@ -95,7 +80,7 @@
       var done = function (ok) {
         if (!ok) return;
         copyBtn.classList.add('is-copied');
-        if (copyIcon) copyIcon.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7"/>';
+        if (copyIcon) copyIcon.innerHTML = '<use href="#i-check"/>';
         setCopyLabel('已复制');
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(function () {
